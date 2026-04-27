@@ -1,0 +1,120 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  background: var(--bg-card, #181e28);
+  border: 1px solid var(--border, #2a3344);
+  border-radius: var(--radius, 16px);
+  padding: 1.25rem;
+  animation: rise 0.35s ease;
+}
+
+.lead {
+  font-size: 0.8rem;
+  color: var(--text-muted, #8b99ad);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted, #8b99ad);
+  font-weight: 600;
+
+  input,
+  textarea {
+    font-family: var(--font, 'Sora', sans-serif);
+    text-transform: none;
+    letter-spacing: 0;
+    font-weight: 400;
+    font-size: 0.9rem;
+    color: var(--text, #e8edf4);
+    background: var(--bg, #0c0f14);
+    border: 1px solid var(--border, #2a3344);
+    border-radius: 10px;
+    padding: 0.65rem 0.8rem;
+    width: 100%;
+    transition: border-color 0.15s, box-shadow 0.15s;
+
+    &::placeholder {
+      color: #4b5568;
+    }
+
+    &:focus {
+      outline: none;
+      border-color: #34d399;
+      box-shadow: 0 0 0 2px rgba(52, 211, 153, 0.2);
+    }
+
+    &.err {
+      border-color: #f87171;
+    }
+  }
+
+  textarea {
+    resize: vertical;
+    min-height: 4.5rem;
+  }
+}
+
+.err-msg {
+  font-size: 0.8rem;
+  color: #fca5a5;
+  margin-top: -0.25rem;
+
+  &.api {
+    color: #fbbf24;
+  }
+}
+
+.add {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.7rem;
+  width: 100%;
+  font-family: var(--font, 'Sora', sans-serif);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #042f2a;
+  background: linear-gradient(180deg, #4ade80 0%, #22c55e 100%);
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  margin-top: 0.25rem;
+  transition: opacity 0.15s, filter 0.15s, transform 0.1s;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.2) inset, 0 1px 2px rgba(0, 0, 0, 0.2);
+
+  &:hover:not(:disabled) {
+    filter: brightness(1.05);
+    transform: translateY(-1px);
+  }
+
+  &:active:not(:disabled) {
+    transform: translateY(0);
+  }
+
+  &:disabled {
+    opacity: 0.7;
+    cursor: wait;
+  }
+}
+
+.spin {
+  width: 1rem;
+  height: 1rem;
+  border: 2px solid rgba(0, 0, 0, 0.2);
+  border-top-color: #042f2a;
+  border-radius: 50%;
+  animation: s 0.6s linear infinite;
+}
+
+@keyframes s {
+  to {
+    transform: rotate(360deg);
+  }
+}

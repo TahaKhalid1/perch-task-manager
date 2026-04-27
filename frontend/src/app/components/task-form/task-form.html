@@ -1,0 +1,43 @@
+<form (ngSubmit)="submit()" novalidate class="card">
+  <p class="lead">Add something to your board</p>
+
+  <label class="field">
+    <span>Title</span>
+    <input
+      name="title"
+      type="text"
+      [(ngModel)]="title"
+      (keydown.enter)="$event.preventDefault(); $event.stopPropagation()"
+      placeholder="Short name"
+      autocomplete="off"
+      [class.err]="error && !title.trim()"
+    />
+  </label>
+
+  <label class="field">
+    <span>Description</span>
+    <textarea
+      name="description"
+      [(ngModel)]="description"
+      rows="3"
+      placeholder="What you need to do"
+      [class.err]="error && !description.trim()"
+    ></textarea>
+  </label>
+
+  @if (error) {
+    <p class="err-msg">{{ error }}</p>
+  }
+  @if (apiError) {
+    <p class="err-msg api">{{ apiError }}</p>
+  }
+
+  <button class="add" type="submit" [disabled]="saving" [attr.aria-busy]="saving">
+    @if (saving) {
+      <span class="spin"></span>
+      <span>Working…</span>
+    } @else {
+      <span>Add to list</span>
+    }
+  </button>
+</form>

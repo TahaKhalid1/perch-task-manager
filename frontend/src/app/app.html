@@ -1,0 +1,64 @@
+<div class="shell">
+  <div class="glow" aria-hidden="true"></div>
+
+  <header class="top">
+    <div class="top-inner">
+      <div class="identity">
+        <span class="mark" aria-hidden="true"></span>
+        <div>
+          <h1>Flow</h1>
+          <p>Perch take-home · tasks & focus</p>
+        </div>
+      </div>
+      <div class="stats">
+        <span class="pill"><strong>{{ tasks.length }}</strong> total</span>
+        <span class="pill warn"><strong>{{ pendingCount }}</strong> open</span>
+        <span class="pill ok"><strong>{{ completedCount }}</strong> done</span>
+      </div>
+    </div>
+  </header>
+
+  @if (tasks.length > 0) {
+    <div class="progress">
+      <div class="progress-row">
+        <span>Progress</span>
+        <span class="progress-pct">{{ progressPercent }}%</span>
+      </div>
+      <div class="bar">
+        <div class="bar-fill" [style.width.%]="progressPercent"></div>
+      </div>
+    </div>
+  }
+
+  @if (listError) {
+    <div class="banner" role="alert">{{ listError }}</div>
+  }
+
+  <main class="main">
+    <section class="column create">
+      <h2 class="section-title">Create</h2>
+      <app-task-form (taskCreated)="onTaskCreated()" />
+    </section>
+
+    <section class="column list">
+      <div class="list-top">
+        <h2 class="section-title">Your list</h2>
+        <span class="count">{{ tasks.length }} item{{ tasks.length === 1 ? '' : 's' }}</span>
+      </div>
+      <app-task-list [tasks]="tasks" (toggle)="onToggle($event)" (delete)="onDeleteRequest($event)" />
+    </section>
+  </main>
+
+  @if (deleteTarget) {
+    <div class="overlay" (click)="cancelDelete()">
+      <div class="dialog" (click)="$event.stopPropagation()" role="dialog" aria-modal="true" aria-labelledby="del-title">
+        <h3 id="del-title">Remove task?</h3>
+        <p class="dialog-body">“{{ deleteTarget.title }}” will be deleted.</p>
+        <div class="dialog-actions">
+          <button type="button" class="btn ghost" (click)="cancelDelete()">Back</button>
+          <button type="button" class="btn danger" (click)="confirmDelete()">Delete</button>
+        </div>
+      </div>
+    </div>
+  }
+</div>

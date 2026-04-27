@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.angular/
+backend/dist/
+backend/data/tasks.json
+*.env
+.DS_Store

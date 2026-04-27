@@ -1,0 +1,39 @@
+@if (tasks.length === 0) {
+  <div class="empty">
+    <p class="empty-title">Nothing here</p>
+    <p class="empty-hint">Add a task in the form — it will show up here.</p>
+  </div>
+} @else {
+  <ul class="items">
+    @for (task of tasks; track task.id) {
+      <li class="row" [class.done]="task.completed" [class.dim]="task.completed">
+        <button
+          type="button"
+          class="check"
+          [class.on]="task.completed"
+          (click)="onToggle($event, task.id)"
+          [attr.aria-label]="task.completed ? 'Mark as open' : 'Mark as done'"
+        >
+          @if (task.completed) {
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="20 6 9 17 4 12"/>
+            </svg>
+          }
+        </button>
+        <div class="text">
+          <div class="line1">
+            <span class="name">{{ task.title }}</span>
+            <span class="tag" [class.open]="!task.completed" [class.finished]="task.completed">{{ task.completed ? 'done' : 'open' }}</span>
+          </div>
+          <p class="sub">{{ task.description }}</p>
+          <time class="when">{{ task.createdAt | date: 'MMM d, y' }}</time>
+        </div>
+        <button type="button" class="trash" (click)="onDelete($event, task.id)" title="Delete">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+          </svg>
+        </button>
+      </li>
+    }
+  </ul>
+}
